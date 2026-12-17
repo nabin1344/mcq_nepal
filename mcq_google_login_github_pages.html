@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Public Health MCQ Practice</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+:root{--blue:#2563eb;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--bg:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(740px,calc(100% - 28px));margin:30px auto}h1{margin:5px 0;font-size:clamp(1.7rem,5vw,2.2rem)}
+.card,.question{background:white;border:1px solid var(--line);border-radius:15px;padding:19px;margin:15px 0}
+.muted{color:var(--muted)}.eyebrow{font-size:.78rem;color:var(--blue);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.hidden{display:none!important}.status{padding:12px;background:#eff6ff;border-radius:9px;margin-top:12px}
+.userbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+button{border:0;border-radius:9px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--blue);color:white}.secondary{background:#e2e8f0;color:var(--ink)}button:disabled{opacity:.5}
+.qtitle{font-size:1.05rem;margin:0 0 13px}.qnum{color:var(--blue);margin-right:7px}
+.options{display:grid;gap:8px}.option{display:flex;gap:10px;padding:10px;border:1px solid var(--line);border-radius:9px;cursor:pointer}
+.option:has(input:checked){border-color:var(--blue);background:#eff6ff}.option input{margin-top:4px;accent-color:var(--blue)}
+.feedback{display:none;margin-top:10px;padding:10px;border-radius:9px}.feedback.show{display:block}
+.good{background:#f0fdf4;color:#166534}.bad{background:#fef2f2;color:#991b1b}
+.bar{height:8px;background:#e2e8f0;border-radius:20px;overflow:hidden}.fill{height:100%;width:0;background:var(--blue)}
+.actions{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}#score{font-size:2rem;font-weight:800;color:var(--blue)}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:15px}
+</style>
+</head>
+<body><main>
+<header><div class="eyebrow">Student learning portal</div><h1>Public Health MCQ Practice</h1>
+<p class="muted">Sign in with an approved Google account to begin.</p></header>
+
+<section id="loginPanel" class="card">
+<h2>Welcome!</h2><p class="muted">Use the Google account approved by your administrator.</p>
+<div id="g_id_onload" data-client_id="PASTE_GOOGLE_CLIENT_ID_HERE"
+ data-callback="handleGoogleLogin" data-auto_prompt="false"></div>
+<div id="googleButton"></div><div id="loginMessage" class="status hidden"></div>
+</section>
+
+<section id="deniedPanel" class="card hidden"><h2>Access not approved</h2>
+<p id="deniedMessage" class="muted"></p><button id="deniedLogout" class="secondary">Back to login</button></section>
+
+<section id="practicePanel" class="hidden">
+<div class="card userbar"><div><strong id="studentName"></strong><div id="studentEmail" class="muted"></div></div>
+<button id="logoutBtn" class="secondary">Log out</button></div>
+<div class="card"><div class="eyebrow">Practice test</div><h2>Five-question practice set</h2>
+<p class="muted">Answer all five questions and submit.</p>
+<div style="display:flex;justify-content:space-between" class="muted"><span id="progressLabel">0 of 5 answered</span><span>5 questions</span></div>
+<div class="bar"><div id="progressFill" class="fill"></div></div></div>
+
+<form id="quiz">
+<section class="question" data-answer="B" data-explanation="The WHO definition includes physical, mental and social well-being.">
+<h3 class="qtitle"><span class="qnum">1.</span>Which statement best describes the WHO definition of health?</h3><div class="options">
+<label class="option"><input type="radio" name="q1" value="A"> A. Absence of all infectious diseases</label>
+<label class="option"><input type="radio" name="q1" value="B"> B. Complete physical, mental and social well-being</label>
+<label class="option"><input type="radio" name="q1" value="C"> C. Ability to work without interruption</label>
+<label class="option"><input type="radio" name="q1" value="D"> D. Physical fitness only</label></div><div class="feedback"></div></section>
+
+<section class="question" data-answer="C" data-explanation="Incidence measures new cases occurring during a specified period.">
+<h3 class="qtitle"><span class="qnum">2.</span>Which epidemiological measure counts new cases during a specified period?</h3><div class="options">
+<label class="option"><input type="radio" name="q2" value="A"> A. Prevalence</label>
+<label class="option"><input type="radio" name="q2" value="B"> B. Case-fatality ratio</label>
+<label class="option"><input type="radio" name="q2" value="C"> C. Incidence</label>
+<label class="option"><input type="radio" name="q2" value="D"> D. Mortality proportion</label></div><div class="feedback"></div></section>
+
+<section class="question" data-answer="A" data-explanation="ORS prevents and treats dehydration by replacing water and electrolytes.">
+<h3 class="qtitle"><span class="qnum">3.</span>What is the primary purpose of ORS in diarrhoeal disease?</h3><div class="options">
+<label class="option"><input type="radio" name="q3" value="A"> A. To prevent and treat dehydration</label>
+<label class="option"><input type="radio" name="q3" value="B"> B. To stop all bowel movements immediately</label>
+<label class="option"><input type="radio" name="q3" value="C"> C. To eliminate the causative organism</label>
+<label class="option"><input type="radio" name="q3" value="D"> D. To reduce body temperature</label></div><div class="feedback"></div></section>
+
+<section class="question" data-answer="D" data-explanation="Vaccines stimulate an immune response and help develop immune memory.">
+<h3 class="qtitle"><span class="qnum">4.</span>How do vaccines primarily protect against infectious diseases?</h3><div class="options">
+<label class="option"><input type="radio" name="q4" value="A"> A. By killing every microorganism in the body</label>
+<label class="option"><input type="radio" name="q4" value="B"> B. By replacing antibiotics</label>
+<label class="option"><input type="radio" name="q4" value="C"> C. By preventing all future illnesses</label>
+<label class="option"><input type="radio" name="q4" value="D"> D. By stimulating an immune response and immune memory</label></div><div class="feedback"></div></section>
+
+<section class="question" data-answer="B" data-explanation="The cold chain maintains vaccine quality and potency during storage and transport.">
+<h3 class="qtitle"><span class="qnum">5.</span>What is the main purpose of maintaining the vaccine cold chain?</h3><div class="options">
+<label class="option"><input type="radio" name="q5" value="A"> A. To make vaccines work faster</label>
+<label class="option"><input type="radio" name="q5" value="B"> B. To maintain vaccine quality and potency</label>
+<label class="option"><input type="radio" name="q5" value="C"> C. To increase the volume of each dose</label>
+<label class="option"><input type="radio" name="q5" value="D"> D. To remove the need for expiry-date checks</label></div><div class="feedback"></div></section>
+<div class="actions"><button id="submitBtn" class="primary" type="submit" disabled>Submit answers</button>
+<button id="resetBtn" class="secondary" type="button">Try again</button></div></form>
+<section id="result" class="card hidden"><div class="eyebrow">Your result</div><div id="score">0 / 5</div><p id="resultMessage"></p></section>
+</section>
+<footer>Demo only · Basic client-side access gate · Not for confidential examination material</footer>
+</main>
+
+<script>
+/* Add approved Google emails here. Keep them lowercase. */
+const APPROVED_EMAILS = ["student1@gmail.com","student2@gmail.com","student3@gmail.com"];
+
+function showPanel(id){
+  ["loginPanel","deniedPanel","practicePanel"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+}
+
+/* Google Identity Services invokes this callback after sign-in. */
+window.handleGoogleLogin = function(response){
+  try{
+    // Decode the Google ID-token claims for this basic, non-secure demo gate.
+    const part=response.credential.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");
+    const claims=JSON.parse(decodeURIComponent(Array.from(atob(part),c=>"%"+c.charCodeAt(0).toString(16).padStart(2,"0")).join("")));
+    const email=(claims.email||"").toLowerCase();
+    const verified=claims.email_verified===true || claims.email_verified==="true";
+    if(!verified || !APPROVED_EMAILS.includes(email)){
+      document.getElementById("deniedMessage").textContent=`Access is not approved for ${email||"this account"}. Contact the administrator.`;
+      showPanel("deniedPanel");return;
+    }
+    document.getElementById("studentName").textContent=claims.name||"Student";
+    document.getElementById("studentEmail").textContent=email;
+    showPanel("practicePanel");updateProgress();
+  }catch(e){
+    const m=document.getElementById("loginMessage");m.textContent="Could not complete Google sign-in. Check your Client ID and try again.";m.classList.remove("hidden");
+  }
+};
+
+function updateProgress(){
+  const n=document.querySelectorAll(".question").length;
+  let done=0;for(let i=1;i<=n;i++)if(document.querySelector(`input[name="q${i}"]:checked`))done++;
+  document.getElementById("progressLabel").textContent=`${done} of ${n} answered`;
+  document.getElementById("progressFill").style.width=`${done/n*100}%`;
+  document.getElementById("submitBtn").disabled=done!==n;
+}
+document.getElementById("quiz").addEventListener("change",updateProgress);
+document.getElementById("quiz").addEventListener("submit",e=>{
+  e.preventDefault();let score=0;
+  document.querySelectorAll(".question").forEach((q,i)=>{
+    const answer=q.dataset.answer,selected=q.querySelector(`input[name="q${i+1}"]:checked`),fb=q.querySelector(".feedback");
+    q.querySelectorAll("input").forEach(input=>{
+      input.disabled=true;const label=input.closest(".option");
+      if(input.value===answer){label.style.background="#f0fdf4";label.style.borderColor="#86efac";}
+      if(selected&&selected.checked&&input===selected&&input.value!==answer){label.style.background="#fef2f2";label.style.borderColor="#fca5a5";}
+    });
+    if(selected&&selected.value===answer){score++;fb.className="feedback show good";fb.textContent="Correct! "+q.dataset.explanation;}
+    else{fb.className="feedback show bad";fb.textContent=`Incorrect. Correct answer: ${answer}. `+q.dataset.explanation;}
+  });
+  document.getElementById("score").textContent=`${score} / 5`;
+  document.getElementById("resultMessage").textContent=score===5?"Excellent work!":"Review the explanations and try again.";
+  document.getElementById("result").classList.remove("hidden");
+  document.getElementById("submitBtn").disabled=true;
+});
+function resetQuiz(){
+  document.getElementById("quiz").reset();
+  document.querySelectorAll(".question").forEach(q=>{
+    q.querySelectorAll("input").forEach(i=>i.disabled=false);
+    q.querySelectorAll(".option").forEach(o=>{o.style.background="";o.style.borderColor="";});
+    const f=q.querySelector(".feedback");f.className="feedback";f.textContent="";
+  });
+  document.getElementById("result").classList.add("hidden");updateProgress();
+}
+document.getElementById("resetBtn").addEventListener("click",resetQuiz);
+function logout(){
+  if(window.google?.accounts?.id)google.accounts.id.disableAutoSelect();
+  resetQuiz();showPanel("loginPanel");
+}
+document.getElementById("logoutBtn").addEventListener("click",logout);
+document.getElementById("deniedLogout").addEventListener("click",logout);
+</script>
+</body></html>
